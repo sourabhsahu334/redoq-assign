@@ -1,4 +1,4 @@
-const BASE = "/api/content";
+const BASE = "https://redoq-assign.onrender.com/api/content";
 
 export const getAllContent = () =>
   fetch(BASE).then((r) => r.json());

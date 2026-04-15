@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-export default function ContentForm({ onSubmit, initialData, onCancel }) {
+export default function ContentForm({ onSubmit, initialData, onCancel, submitting }) {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
@@ -41,8 +41,8 @@ export default function ContentForm({ onSubmit, initialData, onCancel }) {
         required
       />
       <div style={styles.btnRow}>
-        <button style={styles.btnPrimary} type="submit">
-          {initialData ? "Update" : "Create"}
+        <button style={{ ...styles.btnPrimary, opacity: submitting ? 0.7 : 1 }} type="submit" disabled={submitting}>
+          {submitting ? "Saving..." : initialData ? "Update" : "Create"}
         </button>
         {onCancel && (
           <button style={styles.btnSecondary} type="button" onClick={onCancel}>

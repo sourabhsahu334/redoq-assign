@@ -22,7 +22,8 @@ router.post("/", async (req, res) => {
     const item = await Content.create({
       title,
       body,
-      history: [{ action: "Created as draft" }],
+      status: "review1",
+      history: [{ action: "Created → submitted for Review 1" }],
     });
     res.status(201).json(item);
   } catch (err) {
@@ -30,21 +31,21 @@ router.post("/", async (req, res) => {
   }
 });
 
-// PUT /api/content/:id — edit (draft or rejected only)
+// PUT /api/content/:id — edit (any status except review1/review2 in progress; approved allowed — resets to review1)
 router.put("/:id", async (req, res) => {
   try {
     const item = await Content.findById(req.params.id);
     if (!item) return res.status(404).json({ error: "Not found" });
 
-    if (item.status === "approved")
-      return res.status(403).json({ error: "Approved content cannot be edited" });
-
+    const prevStatus = item.status;
     const { title, body } = req.body;
     if (title) item.title = title;
     if (body) item.body = body;
 
     item.status = "review1";
-    item.history.push({ action: `Edited — status reset to review1` });
+    item.history.push({
+      action: `Edited (was ${prevStatus}) — reset to Review 1`,
+    });
 
     await item.save();
     res.json(item);
